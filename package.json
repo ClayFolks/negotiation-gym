@@ -1,0 +1,42 @@
+{
+  "name": "negotiation-gym",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An offline flight simulator for salary, rent, bill, and rate conversations.",
+  "author": "ClayFolks",
+  "license": "MIT",
+  "homepage": "https://clayfolks.github.io/negotiation-gym/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClayFolks/negotiation-gym.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^5.2.9",
+    "@fontsource/outfit": "^5.2.8",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
+    "autoprefixer": "^10.4.23",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.1",
+    "vite-plugin-pwa": "^1.2.0",
+    "vitest": "^3.2.4"
+  }
+}
