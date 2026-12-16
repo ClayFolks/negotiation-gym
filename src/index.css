@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #f3eee4;
+  --elev: #fffaf3;
+  --ink: #1c1915;
+  --muted: #5c5348;
+  --line: #e3d8c6;
+  --accent: #0d5c45;
+  --accent-ink: #f4fff8;
+  --you: #143f34;
+  --them: #fffaf3;
+  --coach: #f4e4bc;
+  --warn: #8a3828;
+  --shadow: 0 16px 40px rgba(28, 25, 21, 0.06);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg: #12110f;
+  --elev: #1c1a17;
+  --ink: #f4efe6;
+  --muted: #c4b8a8;
+  --line: #34302a;
+  --accent: #8fd0b0;
+  --accent-ink: #f4fff8;
+  --you: #1b4a3c;
+  --them: #26231f;
+  --coach: #3a3220;
+  --warn: #f0b4a6;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  min-height: 100dvh;
+  background-image:
+    radial-gradient(1100px 480px at -10% -20%, rgba(20, 63, 52, 0.09), transparent 55%),
+    radial-gradient(800px 420px at 110% -10%, rgba(231, 197, 106, 0.2), transparent 50%);
+}
+
+:root.dark body {
+  background-image:
+    radial-gradient(900px 420px at -10% -20%, rgba(143, 208, 176, 0.08), transparent 55%),
+    radial-gradient(700px 380px at 110% -10%, rgba(231, 197, 106, 0.07), transparent 46%);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-you px-5 py-3 text-sm font-semibold text-accentink;
+  }
+
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-elev px-5 py-3 text-sm font-semibold text-ink;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-line bg-bg px-3 py-3 text-base text-ink;
+  }
+}
