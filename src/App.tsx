@@ -3,6 +3,9 @@ import { Shell } from './components/Shell'
 import { parseHash, type Route } from './router'
 import { SaveProvider } from './saveContext'
 import { About } from './views/About'
+import { FREE_ROOMS } from './views/Home'
+import { ProLockScreen, usePro } from './pro'
+import { TACTICS } from './content/tactics'
 import { Home } from './views/Home'
 import { Play } from './views/Play'
 import { ProgressView } from './views/ProgressView'
@@ -21,18 +24,26 @@ function useRoute() {
 }
 
 function Screen({ route }: { route: Route }) {
+  const pro = usePro()
   switch (route.name) {
     case 'home':
       return <Home />
     case 'play':
+      if (!pro && !FREE_ROOMS.includes(route.id)) {
+        return <ProLockScreen feature="This practice room" title="This practice room" text="Free practice covers the first job offer and asking for a raise. Pro opens the bill, rent, car and freelance rooms." />
+      }
       return <Play id={route.id} />
     case 'results':
       return <Results />
     case 'tactics':
       return <Tactics />
     case 'tactic':
+      if (!pro && TACTICS.findIndex((t) => t.id === route.id) >= 4) {
+        return <ProLockScreen feature="This tactic card" title="This tactic card" text="The first 4 tactic cards are free. Pro unlocks all 14." />
+      }
       return <TacticDetail id={route.id} />
     case 'script':
+      if (!pro) return <ProLockScreen feature="Script builder" title="Script builder" text="Draft an email or spoken script for your own negotiation." />
       return <ScriptView role={route.role} />
     case 'progress':
       return <ProgressView />

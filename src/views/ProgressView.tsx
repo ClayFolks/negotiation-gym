@@ -3,10 +3,12 @@ import { BADGES, levelFor } from '../progress/progress'
 import { formatMoney } from '../format'
 import { href } from '../router'
 import { useSave } from '../saveContext'
+import { ProLock, usePro } from '../pro'
 
 export function ProgressView() {
   const { save } = useSave()
   const level = levelFor(save.xp)
+  const pro = usePro()
   const width = Math.max(0, Math.min(100, Math.round((level.into / level.span) * 100)))
 
   return (
@@ -37,6 +39,11 @@ export function ProgressView() {
         </dl>
       </header>
 
+      {!pro ? (
+        <ProLock feature="Best score per room and badges" title="Best in each room and badges" text="See your best score in every room and the badges you earned. Part of Pro." />
+      ) : null}
+      {pro ? (
+      <>
       <section aria-labelledby="bests-heading">
         <h2 id="bests-heading" className="font-serif text-2xl">
           Best in each room
@@ -86,6 +93,8 @@ export function ProgressView() {
           })}
         </ul>
       </section>
+      </>
+      ) : null}
 
       <a className="inline-flex font-semibold text-accent underline decoration-line underline-offset-4" href={href({ name: 'about' })}>
         Settings and the disclaimer

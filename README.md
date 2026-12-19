@@ -8,6 +8,31 @@ Everything runs in the browser. No account, no analytics, no AI API, no backend.
 
 The people, companies, and dollar figures are fictional. This is educational practice, not financial, legal, tax, or career advice.
 
+## Free vs. Pro
+
+The web app is free for its core features (about 27% of the features). A one-time license key unlocks the rest.
+
+**Free for everyone:**
+
+- 2 of 6 rooms: first job offer and asking for a raise
+- Basic results (money won and letter grade)
+- 4 of 14 tactic cards
+- Local progress basics
+
+**Pro unlocks:**
+
+- 4 rooms: phone/internet bill, rent renewal, used-car add-ons, freelance rate
+- Full results: money left on the table, tactics used, lines said ready to copy
+- Remaining 10 tactic cards
+- Script builder (email / spoken script)
+- Badges, best score per room, share-card PNG
+
+- [$4.99 App Pro License](https://payhip.com/b/eBazN)
+- [$19.99 ClayFolks All-Access Pass (All 12 Apps)](https://payhip.com/b/DQT94)
+
+To activate, click **Unlock Pro** in the app and paste the license key from your Payhip download PDF.
+The key is checked on your device, and Pro stays unlocked in that browser until you click **Clear / Lock**.
+
 ## Screenshots
 
 ![Home, with six practice rooms](docs/screenshots/home.png)

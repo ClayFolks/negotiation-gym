@@ -1,7 +1,12 @@
 import { TACTICS } from '../content/tactics'
 import { href } from '../router'
+import { ProPill, requirePro, usePro } from '../pro'
+
+/** Free tier: the first 4 tactic cards. */
+export const FREE_TACTICS = 4
 
 export function Tactics() {
+  const pro = usePro()
   return (
     <div className="space-y-6">
       <header>
@@ -13,14 +18,25 @@ export function Tactics() {
         </p>
       </header>
       <ul className="space-y-3">
-        {TACTICS.map((tactic) => (
+        {TACTICS.map((tactic, index) => {
+          const locked = !pro && index >= FREE_TACTICS
+          return (
           <li key={tactic.id}>
-            <a href={href({ name: 'tactic', id: tactic.id })} className="block rounded-3xl border border-line bg-elev p-4 shadow-card">
-              <h2 className="font-serif text-2xl">{tactic.name}</h2>
+            <a
+              href={href({ name: 'tactic', id: tactic.id })}
+              onClick={(event) => {
+                if (locked && !requirePro(tactic.name)) event.preventDefault()
+              }}
+              className="block rounded-3xl border border-line bg-elev p-4 shadow-card"
+            >
+              <h2 className="font-serif text-2xl">
+                {tactic.name} {locked ? <ProPill /> : null}
+              </h2>
               <p className="mt-2 text-sm leading-relaxed">{tactic.summary}</p>
             </a>
           </li>
-        ))}
+          )
+        })}
       </ul>
     </div>
   )

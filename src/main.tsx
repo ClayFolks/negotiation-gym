@@ -7,7 +7,10 @@ import '@fontsource/outfit/latin-600.css'
 import '@fontsource/fraunces/latin-600.css'
 import '@fontsource/fraunces/latin-700.css'
 import { App } from './App'
+import { initPro } from './pro'
 import './index.css'
+
+initPro('Free · 2 practice rooms')
 
 registerSW({ immediate: true })
 

@@ -2,6 +2,10 @@ import { href } from '../router'
 import { levelFor } from '../progress/progress'
 import { useSave } from '../saveContext'
 import { SCENARIOS } from '../content/scenarios'
+import { ProPill, requirePro, usePro } from '../pro'
+
+/** Free tier rooms: first job offer (salary) and asking for a raise. */
+export const FREE_ROOMS = ['salary', 'raise']
 
 const ROOM: Record<string, string> = {
   salary: '#0d5c45',
@@ -15,6 +19,7 @@ const ROOM: Record<string, string> = {
 export function Home() {
   const { save } = useSave()
   const level = levelFor(save.xp)
+  const pro = usePro()
 
   return (
     <div className="space-y-8">
@@ -52,12 +57,17 @@ export function Home() {
               <li key={scenario.id}>
                 <a
                   href={href({ name: 'play', id: scenario.id })}
+                  onClick={(event) => {
+                    if (!pro && !FREE_ROOMS.includes(scenario.id) && !requirePro(scenario.title)) event.preventDefault()
+                  }}
                   className="block rounded-3xl border border-line bg-elev p-4 shadow-card"
                   style={{ boxShadow: 'inset 4px 0 0 ' + (ROOM[scenario.id] ?? '#0d5c45') + ', var(--shadow)' }}
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">{scenario.kicker}</p>
-                    <p className="text-xs text-muted">{scenario.minutes} min</p>
+                    <p className="text-xs text-muted">
+                      {!pro && !FREE_ROOMS.includes(scenario.id) ? <ProPill /> : null} {scenario.minutes} min
+                    </p>
                   </div>
                   <h3 className="mt-1 font-serif text-[1.7rem] leading-tight">{scenario.title}</h3>
                   <p className="mt-1 text-sm text-muted">
@@ -67,7 +77,7 @@ export function Home() {
                   <div className="mt-4 flex items-center justify-between gap-3">
                     <span className="text-sm font-semibold text-accent">{scenario.stake}</span>
                     <span className="rounded-full border border-line px-2 py-1 text-xs font-semibold">
-                      {best ? `Best ${best.grade}` : 'Not played'}
+                      {best ? (pro ? `Best ${best.grade}` : 'Played') : 'Not played'}
                     </span>
                   </div>
                 </a>

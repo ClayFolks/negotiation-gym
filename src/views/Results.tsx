@@ -9,6 +9,7 @@ import { RESULT_KEY } from '../storage'
 import { downloadShareCard, shareCaption } from '../share'
 import type { ScriptRole } from '../script/builder'
 import { SCRIPT_ROLES } from '../script/builder'
+import { ProLock, ProPill, requirePro, usePro } from '../pro'
 
 export interface StoredResult {
   scenarioId: string
@@ -37,6 +38,7 @@ function moneyLine(report: ScoreReport): string {
 export function Results() {
   const [stored] = useState(readResult)
   const [copied, setCopied] = useState('')
+  const pro = usePro()
   if (!stored) {
     return (
       <div className="space-y-4">
@@ -85,22 +87,25 @@ export function Results() {
       <p className="text-sm leading-relaxed text-muted">
         Opened at {report.openingLabel}. Finished at {report.outcomeLabel}.
       </p>
-      {report.kind === 'deal' && report.leftOnTable > 0 && (
+      {!pro && (
+        <ProLock feature="Full results" title="Full results" text="Money left on the table, the tactics you used, lines you can reuse, badges and the share card are part of Pro." />
+      )}
+      {pro && report.kind === 'deal' && report.leftOnTable > 0 && (
         <p className="text-sm leading-relaxed">
           Left on the table: {formatMoney(report.leftOnTable)} {report.wonNoun}, next to the strongest dollar line in
           this room.
         </p>
       )}
-      {report.kind === 'deal' && report.leftOnTable === 0 && (
+      {pro && report.kind === 'deal' && report.leftOnTable === 0 && (
         <p className="text-sm leading-relaxed">Nothing left on the table in this room. That is the strongest dollar line.</p>
       )}
-      {report.kind === 'clean-walk' && (
+      {pro && report.kind === 'clean-walk' && (
         <p className="text-sm leading-relaxed">
           No cash changed hands. The grade treats a clean walk as competent when the number could not meet your
           alternative.
         </p>
       )}
-      {report.kind === 'blowup' && (
+      {pro && report.kind === 'blowup' && (
         <p className="text-sm leading-relaxed">
           The room closed. The strongest line here was worth {formatMoney(report.leftOnTable)} {report.wonNoun}.
         </p>
@@ -128,6 +133,8 @@ export function Results() {
         <p className="leading-relaxed">{report.ending.lesson}</p>
       </section>
 
+      {pro ? (
+      <>
       <section className="space-y-3" aria-labelledby="tactics-heading">
         <h2 id="tactics-heading" className="font-serif text-2xl">
           Tactics you used
@@ -148,7 +155,7 @@ export function Results() {
         )}
       </section>
 
-      {stored.freshBadges.length > 0 && (
+      {pro && stored.freshBadges.length > 0 && (
         <section aria-labelledby="badge-heading">
           <h2 id="badge-heading" className="font-serif text-2xl">
             New badges
@@ -194,10 +201,19 @@ export function Results() {
           </ol>
         </details>
       </section>
+      </>
+      ) : null}
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        <button type="button" className="btn flex-1" onClick={() => downloadShareCard(caption)}>
-          Save share card
+        <button
+          type="button"
+          className="btn flex-1"
+          onClick={() => {
+            if (!pro && !requirePro('Share-card PNG')) return
+            downloadShareCard(caption)
+          }}
+        >
+          Save share card {!pro ? <ProPill /> : null}
         </button>
         {scenario && (
           <a className="btn-ghost flex-1" href={href({ name: 'play', id: scenario.id })}>
