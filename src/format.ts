@@ -26,3 +26,21 @@ export function previousDay(iso: string): string {
   date.setUTCDate(date.getUTCDate() - 1)
   return date.toISOString().slice(0, 10)
 }
+
+export function formatNegotiationReport(
+  title: string,
+  outcomeLine: string,
+  score: number,
+  transcript: { speaker: string; text: string }[],
+): string {
+  const lines = [
+    'Negotiation Gym — Debrief & Script Export',
+    'Scenario: ' + title,
+    'Outcome: ' + outcomeLine,
+    'Score: ' + score + '/100',
+    '',
+    'Transcript:',
+    ...transcript.map((l, i) => (i + 1) + '. [' + l.speaker + '] ' + l.text),
+  ]
+  return lines.join('\n')
+}

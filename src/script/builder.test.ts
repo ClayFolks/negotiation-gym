@@ -70,3 +70,15 @@ describe('script builder', () => {
     expect(() => buildScript({ ...base, channel: 'pager' as ScriptInput['channel'] })).not.toThrow()
   })
 })
+
+import { formatNegotiationReport } from '../format'
+
+it('formatNegotiationReport formats debrief and transcript', () => {
+  const txt = formatNegotiationReport('Salary Offer', 'Won $8,000', 88, [
+    { speaker: 'You', text: 'Based on market benchmarks, I am targeting $128k.' },
+    { speaker: 'Counterpart', text: 'We can meet at $125k plus a sign-on bonus.' },
+  ])
+  expect(txt).toContain('Salary Offer')
+  expect(txt).toContain('Score: 88/100')
+  expect(txt).toContain('1. [You]')
+})

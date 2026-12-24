@@ -3,7 +3,7 @@ import { BADGES } from '../progress/progress'
 import { getScenario } from '../content/scenarios'
 import type { ScoreReport } from '../engine/scoring'
 import type { TranscriptLine } from '../engine/types'
-import { formatMoney, transcriptScript } from '../format'
+import { formatMoney, formatNegotiationReport, transcriptScript } from '../format'
 import { href, type Route } from '../router'
 import { RESULT_KEY } from '../storage'
 import { downloadShareCard, shareCaption } from '../share'
@@ -53,6 +53,23 @@ export function Results() {
 
   const scenario = getScenario(stored.scenarioId)
   const { report } = stored
+  function downloadDebrief() {
+    const txt = formatNegotiationReport(
+      scenario?.title ?? stored!.scenarioId,
+      moneyLine(report),
+      report.score,
+      stored!.transcript.map((t) => ({ speaker: t.speaker === 'you' ? 'You' : 'Counterpart', text: t.text })),
+    )
+    const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'negotiation-debrief.txt'
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
   const script = transcriptScript(stored.transcript.filter((line) => line.speaker === 'you').map((line) => line.text))
   const caption = shareCaption({
     scenarioTitle: scenario?.title ?? 'Negotiation Gym',
@@ -220,7 +237,12 @@ export function Results() {
             Practice again
           </a>
         )}
+      
+      <div className="flex flex-wrap gap-3 pt-2 print:hidden">
+        <button type="button" className="btn" onClick={downloadDebrief}>Download Debrief (.txt)</button>
+        <button type="button" className="btn" onClick={() => window.print()}>Print / Save PDF</button>
       </div>
+    </div>
       {role && (
         <a className="inline-flex font-semibold text-accent underline decoration-line underline-offset-4" href={href({ name: 'script', role } satisfies Route)}>
           Draft a real version of this
