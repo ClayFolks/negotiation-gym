@@ -4,12 +4,12 @@ export const pwaManifest: Partial<ManifestOptions> = {
   name: 'Negotiation Gym',
   short_name: 'NegGym',
   description:
-    'An offline flight simulator for salary, rent, bill, and rate conversations. Made by Farbod Yekta.',
+    'Negotiation Prep & Concession Studio: BATNA, reservation point, anchor and ZOPA calculator, concession tracking, counteroffer analysis, objection playbook and prep sheets. Made by Farbod Yekta.',
   start_url: './',
   scope: './',
   display: 'standalone',
-  background_color: '#f3eee4',
-  theme_color: '#143f34',
+  background_color: '#0f141b',
+  theme_color: '#0f141b',
   lang: 'en',
   icons: [
     { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },

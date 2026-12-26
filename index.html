@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="en">
+<!-- Made by Farbod Yekta. -->
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="author" content="ClayFolks" />
     <meta
       name="description"
-      content="Negotiation Gym is an offline practice app for salary, rent, bill, and freelance conversations."
+      content="Negotiation Prep &amp; Concession Studio: BATNA, reservation point, anchor and ZOPA calculator with a live bargaining-zone chart, concession tracking, counteroffer analysis, an objection playbook and exportable prep sheets."
     />
-    <meta name="theme-color" content="#143f34" />
+    <meta name="theme-color" content="#0f141b" />
     <meta name="color-scheme" content="light dark" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="NegGym" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <title>Negotiation Gym</title>
+    <title>Negotiation Gym: Negotiation Prep &amp; Concession Studio</title>
     <script>
       try {
-        var stored = localStorage.getItem('negotiation-gym-theme')
-        var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
-        if (dark) document.documentElement.classList.add('dark')
+        var stored = localStorage.getItem('negotiation-gym.theme')
+        if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored
       } catch (error) {
         /* storage can be blocked; the app still runs */
       }

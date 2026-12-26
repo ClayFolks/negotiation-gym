@@ -35,6 +35,7 @@ export function initPro(freeLabel?: string): void {
     buyAppUrl: cfg.buyAppUrl,
     buyAllUrl: cfg.buyAllUrl,
     freeLabel: freeLabel || "Free Tier \u00B7 ~25% features",
+    mount: document.getElementById('pro-slot') || undefined,
     onChange: (s: ProState) => {
       unlocked = !!s.unlocked;
       listeners.forEach((fn) => fn());
