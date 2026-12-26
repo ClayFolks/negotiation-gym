@@ -197,3 +197,12 @@ dialog.modal[open]::before { content: ""; position: fixed; inset: 0; background:
 .views { min-width: 0; overflow-x: auto; }
 .top-actions select { max-width: 230px; }
 .views { flex-shrink: 0; }
+
+
+.chart-scroll { width: 100%; }
+.zc-desk { display: block; }
+.zc-mob { display: none; }
+@media (max-width: 700px) {
+  .zc-desk { display: none; }
+  .zc-mob { display: block; }
+}

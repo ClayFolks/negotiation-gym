@@ -195,7 +195,7 @@ function ZoneChart({ sheet, zone, fmt }: { sheet: Sheet; zone: Zone; fmt: Fmt })
   const ticks = Array.from({ length: 6 }, (_, i) => min + ((max - min) * i) / 5)
   const myRes = sheet.myReservation, theirRes = sheet.theirReservation
   return (
-    <svg viewBox={'0 0 ' + W + ' ' + H} width="100%" role="img" aria-label="Bargaining zone chart" style={{ display: 'block' }}>
+    <svg className="zc-desk" viewBox={'0 0 ' + W + ' ' + H} width="100%" role="img" aria-label="Bargaining zone chart">
       <line x1={L} x2={W - R} y1={axisY} y2={axisY} stroke="var(--line-strong)" strokeWidth={2} />
       {ticks.map((t, i) => (
         <g key={i}>
@@ -218,6 +218,56 @@ function ZoneChart({ sheet, zone, fmt }: { sheet: Sheet; zone: Zone; fmt: Fmt })
       <Marker xPos={x(myRes)} y={axisY} label="Your reservation" value={fmt(myRes)} color="var(--accent)" up />
       <Marker xPos={x(theirRes)} y={axisY} label="Their reservation (est.)" value={fmt(theirRes)} color="var(--violet)" up={false} />
       {labelLayout(sheet, x).map((m) => <Marker key={m.label} xPos={m.x} y={axisY} label={m.label} value={fmt(m.v)} color={m.color} up={m.up} offset={m.level * 32} />)}
+    </svg>
+  )
+}
+
+function ZoneChartMobile({ sheet, zone, fmt }: { sheet: Sheet; zone: Zone; fmt: Fmt }) {
+  const W = 360, L = 14, R = 14
+  const pts = [sheet.myReservation, sheet.theirReservation, sheet.anchor, sheet.target].filter((n): n is number => n != null && Number.isFinite(n))
+  let min = Math.min(...pts), max = Math.max(...pts)
+  if (!Number.isFinite(min) || !Number.isFinite(max)) { min = 0; max = 1 }
+  const pad = (max - min) * 0.12 || Math.abs(max) * 0.1 || 1
+  min -= pad; max += pad
+  const x = (v: number) => L + ((v - min) / (max - min)) * (W - L - R)
+  const axisY = 112
+  const H = 250
+  return (
+    <svg className="zc-mob" viewBox={'0 0 ' + W + ' ' + H} width="100%" role="img" aria-label="Bargaining zone chart">
+      <line x1={L} x2={W - R} y1={axisY} y2={axisY} stroke="var(--line-strong)" strokeWidth={2} />
+      {zone.exists ? (
+        <g>
+          <rect x={x(zone.low)} y={axisY - 18} width={Math.max(2, x(zone.high) - x(zone.low))} height={36} fill="var(--ok-soft)" stroke="var(--ok)" />
+          {zone.midpoint != null && <line x1={x(zone.midpoint)} x2={x(zone.midpoint)} y1={axisY - 18} y2={axisY + 18} stroke="var(--ok)" strokeDasharray="3 3" />}
+        </g>
+      ) : (
+        <rect x={x(zone.high)} y={axisY - 18} width={Math.max(2, x(zone.low) - x(zone.high))} height={36} fill="var(--err-soft)" stroke="var(--err)" strokeDasharray="4 3" />
+      )}
+      {labelLayout(sheet, x).map((m) => {
+        const anchor = m.x < 80 ? 'start' : m.x > W - 80 ? 'end' : 'middle'
+        const short = m.label === 'Their reservation (est.)' ? 'Their reservation' : m.label
+        if (m.up) {
+          const ly = axisY - 40 - m.level * 36
+          return (
+            <g key={m.label}>
+              <line x1={m.x} x2={m.x} y1={ly + 18} y2={axisY} stroke={m.color} strokeWidth={1.5} />
+              <circle cx={m.x} cy={axisY} r={4.5} fill={m.color} />
+              <text x={m.x} y={ly} textAnchor={anchor} fontSize={13} fontWeight={600} fill={m.color}>{short}</text>
+              <text x={m.x} y={ly + 15} textAnchor={anchor} fontSize={12.5} fill="var(--muted)">{fmt(m.v)}</text>
+            </g>
+          )
+        }
+        const by = axisY + 48 + m.level * 38
+        return (
+          <g key={m.label}>
+            <line x1={m.x} x2={m.x} y1={axisY} y2={by - 16} stroke={m.color} strokeWidth={1.5} />
+            <circle cx={m.x} cy={axisY} r={4.5} fill={m.color} />
+            <text x={m.x} y={by} textAnchor={anchor} fontSize={13} fontWeight={600} fill={m.color}>{short}</text>
+            <text x={m.x} y={by + 15} textAnchor={anchor} fontSize={12.5} fill="var(--muted)">{fmt(m.v)}</text>
+          </g>
+        )
+      })}
+      <text x={W / 2} y={H - 8} textAnchor="middle" fontSize={13} fill={zone.exists ? 'var(--ok)' : 'var(--err)'}>{zone.exists ? 'ZOPA · width ' + fmt(zone.width) : 'No ZOPA · gap ' + fmt(zone.gap)}</text>
     </svg>
   )
 }
@@ -278,7 +328,7 @@ function Calculator({ sheet, update, zone, fmt, pro, saveSheet, leverage }: { sh
         <div className="stack">
           <section className="card">
             <header><h3>Bargaining zone</h3><span className={'badge ' + (zone.exists ? 'ok' : 'bad')}>{zone.exists ? 'Positive ZOPA' : 'No ZOPA'}</span></header>
-            <div className="card-body"><ZoneChart sheet={sheet} zone={zone} fmt={fmt} /></div>
+            <div className="card-body"><div className="chart-scroll"><ZoneChart sheet={sheet} zone={zone} fmt={fmt} /><ZoneChartMobile sheet={sheet} zone={zone} fmt={fmt} /></div></div>
           </section>
           <div className="kpis">
             <div className="kpi"><div className="k">Zone low</div><div className="v">{zone.exists ? fmt(zone.low) : '—'}</div><div className="s">Seller reservation</div></div>
@@ -395,6 +445,7 @@ function Simulator({ sheet, update, zone, fmt, counters, pro }: { sheet: Sheet; 
             <header><h3>Offer progression</h3><span className="muted">{sheet.unit}</span></header>
             <div className="card-body">
               {sheet.offers.length ? (
+                <div className="chart-scroll">
                 <svg viewBox={'0 0 ' + W + ' ' + H} width="100%" role="img" aria-label="Offer progression chart" style={{ display: 'block' }}>
                   {zone.exists && <rect x={L} y={y(zone.high)} width={W - L - R} height={Math.max(1, y(zone.low) - y(zone.high))} fill="var(--ok-soft)" />}
                   {[0, 1, 2, 3, 4].map((i) => { const v = min + ((max - min) * i) / 4; return <g key={i}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="var(--line)" /><text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize={11} fill="var(--muted)">{fmt(v)}</text></g> })}
@@ -404,6 +455,7 @@ function Simulator({ sheet, update, zone, fmt, counters, pro }: { sheet: Sheet; 
                   <polyline points={line('me')} fill="none" stroke="var(--accent)" strokeWidth={2} />
                   {sheet.offers.map((o, i) => <g key={i}><circle cx={x(i)} cy={y(o.amount)} r={4} fill={o.party === 'me' ? 'var(--accent)' : 'var(--violet)'} /><text x={x(i)} y={H - 12} textAnchor="middle" fontSize={11} fill="var(--muted)">{i + 1}</text></g>)}
                 </svg>
+                </div>
               ) : <div className="empty">No offers logged yet.</div>}
               <div className="chips small-text muted" style={{ marginTop: 6 }}><span><span className="badge info">You</span></span><span><span className="badge" style={{ color: 'var(--violet)', borderColor: 'var(--violet)' }}>Counterparty</span></span><span>Shaded band: ZOPA</span></div>
             </div>
